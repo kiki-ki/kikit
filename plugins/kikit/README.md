@@ -42,7 +42,6 @@
 | skill | すること |
 |---|---|
 | [tool-herdr](skills/tool-herdr/SKILL.md) | Herdr を操作する |
-| [tool-hunk-review](skills/tool-hunk-review/SKILL.md) | Hunk のセッションで差分をレビューする |
 
 ## 出典
 
