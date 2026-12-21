@@ -204,8 +204,8 @@ importers:
         specifier: 1.1.0
         version: 1.1.0
       textlint-rule-period-in-list-item:
-        specifier: 1.0.1
-        version: 1.0.1
+        specifier: 2.0.0
+        version: 2.0.0
       textlint-rule-preset-ja-spacing:
         specifier: 3.1.0
         version: 3.1.0
@@ -529,6 +529,10 @@ packages:
 
   check-ends-with-period@3.0.2:
     resolution: {integrity: sha512-/Bw+avucqqZ7PjKCVDod1QDGyZjo7Ht2701pdgcpTXzK5jI73/OUh3VR+m18jNUoJx5DSOUv0AxELZF7FYtcDA==}
+
+  check-ends-with-period@4.0.0:
+    resolution: {integrity: sha512-pzXVf/wcdJ5kRKUKtA++YkEYFmC5TWMvvjlwHFKo7jQ4kEwpA/Cpxe8iNZYUXBybIsy1vtWQ5Ztvfag2F+/8Tg==}
+    engines: {node: '>=20.19.0'}
 
   clone-regexp@2.2.0:
     resolution: {integrity: sha512-beMpP7BOtTipFuW8hrJvREQ2DrRu3BE7by0ZpibtfBA+qfHYvMGTc2Yb1JMYPKg/JUw0CHYvpg796aNTSW9z7Q==}
@@ -1354,8 +1358,9 @@ packages:
   textlint-rule-no-zero-width-spaces@1.0.2:
     resolution: {integrity: sha512-COHfv3SP9DfsjdNrbHQxqzalB5viq5C7KwovGJ7c7kUFw2FMCOh2ajxn37Sgr45X239ebax4sEi2AC5vFR2uhw==}
 
-  textlint-rule-period-in-list-item@1.0.1:
-    resolution: {integrity: sha512-dNPa4WzePcgsz8A+CxFGQgKNZCEvjjwMCu3DFcpYB4eKuhcSISEiS/mvEO42oGAALJluYdYVZxN3yMD6XzkLBA==}
+  textlint-rule-period-in-list-item@2.0.0:
+    resolution: {integrity: sha512-dnA6LMym/FhdfGYB8E/HRxrov4izE2AfsVGt+/SEfDTvpVpwsivGlcq/3AH83fUdA4feI2Eq74/J3hdHQkW2EA==}
+    engines: {node: '>=20.19.0'}
 
   textlint-rule-preset-ja-spacing@3.1.0:
     resolution: {integrity: sha512-PKF9K0fWoOZgx9CY7kl3fEXPltIKHnn03Tf+B5vGXxHy3JdvyEMlwp1AQyug1lzZ2L7+wdhVB1OqQuzzae7nug==}
@@ -1903,6 +1908,8 @@ snapshots:
   check-ends-with-period@3.0.2:
     dependencies:
       emoji-regex: 10.6.0
+
+  check-ends-with-period@4.0.0: {}
 
   clone-regexp@2.2.0:
     dependencies:
@@ -3026,9 +3033,9 @@ snapshots:
 
   textlint-rule-no-zero-width-spaces@1.0.2: {}
 
-  textlint-rule-period-in-list-item@1.0.1:
+  textlint-rule-period-in-list-item@2.0.0:
     dependencies:
-      check-ends-with-period: 3.0.2
+      check-ends-with-period: 4.0.0
 
   textlint-rule-preset-ja-spacing@3.1.0:
     dependencies:
