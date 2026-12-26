@@ -131,13 +131,15 @@ const lint = (source, kata) => {
       report(line, `見出しが${quote(kata.sections.map((candidate) => candidate.heading))}に合わない`);
       continue;
     }
-    const fits = (patterns, block) => patterns.some((pattern) => matches(pattern, block.text));
+    const fits = (patterns, text) => patterns.some((pattern) => matches(pattern, text));
     const [first] = blocks;
-    if (section.paragraphs.length > 0 && !(first?.kind === "paragraph" && fits(section.paragraphs, first))) {
+    const paragraph = first?.kind === "paragraph" ? first.text : "";
+    const optional = section.paragraphs.length === 0 || fits(section.paragraphs, "");
+    if (!optional && !fits(section.paragraphs, paragraph)) {
       report(line, `見出しの直後に${quote(section.paragraphs)}がない`);
     }
     for (const block of blocks) {
-      if (block.kind === "bullet" && section.bullets.length > 0 && !fits(section.bullets, block)) {
+      if (block.kind === "bullet" && section.bullets.length > 0 && !fits(section.bullets, block.text)) {
         report(block.line, `箇条書きが${quote(section.bullets)}に合わない`);
       }
     }
