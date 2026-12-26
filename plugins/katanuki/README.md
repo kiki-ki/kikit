@@ -96,8 +96,6 @@ npx github:kiki-ki/kikit path/to/CLAUDE.md
 | plugin なしの Claude が整理したもの | 98.1% | 100% |
 | 型にそろえたもの | 99.8% | 100% |
 
-Haiku で差が出たのは、主に 1 つのルール。守った回数が、10 回中 4〜5 回から、型では 20 回中 20 回に増えた。ほかのルールと Sonnet では、差を確かめられていない。
-
 測り方は [evals](evals/README.md) にある。
 
 ## 制約
