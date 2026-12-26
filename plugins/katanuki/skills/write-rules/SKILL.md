@@ -1,6 +1,6 @@
 ---
 name: write-rules
-description: "CLAUDE.md、AGENTS.md、.claude/rules のように、エージェントに守らせるルールを並べた日本語の文書を書く・直すときに使う。「CLAUDE.md に足して」「ルールを追加して」「AGENTS.md を整理して」と頼まれたときも使う。手順書、README、設計メモには使わない。"
+description: "CLAUDE.md、AGENTS.md、.claude/rules のように、エージェントに守らせるルールを並べた日本語の文書を書く・直す・検査するときに使う。「CLAUDE.md に足して」「ルールを追加して」「AGENTS.md を整理して」「CLAUDE.md を検査して」と頼まれたときも使う。手順書、README、設計メモには使わない。"
 ---
 
 # write-rules
@@ -31,6 +31,8 @@ description: "CLAUDE.md、AGENTS.md、.claude/rules のように、エージェ�
 - コードや設定を読めば分かることは、どこにも書かない
 
 ## 手順
+
+検査だけを頼まれたときは、文書を変えない。5 のコマンドの指摘と、下の「読み返す」で気づいた点を分けて伝える。
 
 1. `node "${CLAUDE_PLUGIN_ROOT}/scripts/lint.mjs" --show-kata <ファイル>` を実行し、使う型を読む
 2. 文書全体を読み、足したい内容と重なる行を探す。あれば、行を増やさずにその行を直す
