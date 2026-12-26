@@ -57,11 +57,15 @@ Claude が推測で補った内容は、変換後に確認を求められる。
 
 ## 標準の型
 
-1 つのルールを 1 行で書き、話題ごとの見出しでまとめる。つなぎの言葉は、英語の論理と対応するものだけを使う。
+1 つのルールを 1 行で書き、話題ごとの見出しでまとめる。
 
-- 「場合は、」: if
-- 「場合を除き、」: unless
-- 「ため」: because
+つなぎの言葉は、英語の論理と対応するものだけを使う。
+
+| 日本語 | 英語 |
+|---|---|
+| 〜場合は、 | if |
+| 〜場合を除き、 | unless |
+| 〜ため | because |
 
 ひな形は [default.md](katas/default.md) にある。
 
@@ -96,7 +100,9 @@ CLAUDE.md 全体を型にそろえて
 CLAUDE.md を検査だけして
 ```
 
-文書は変わらない。Claude が linter の指摘に加え、重複や曖昧な条件も伝える。
+文書は変わらない。
+
+Claude が linter の指摘に加え、重複や曖昧な条件も伝える。
 
 変換前の例に対する linter の指摘は、次のとおり。
 
@@ -108,7 +114,9 @@ CLAUDE.md:8: 箇条書きが `##` の見出しの下にない
 
 ### plugin なしでの検査
 
-linter だけなら、`npx` で動く。指摘があれば、終了コードは 1 になる。
+linter だけなら、`npx` で動く。
+
+指摘があれば、終了コードは 1 になる。
 
 ```sh
 npx github:kiki-ki/kikit path/to/CLAUDE.md
@@ -116,7 +124,9 @@ npx github:kiki-ki/kikit path/to/CLAUDE.md
 
 ## 型の変更
 
-文書と同じディレクトリに `.katanuki.md` を置くと、見出しと箇条書きの形や、長さの上限を変えられる。書き方と例は [型の書き方](katas/README.md) にある。
+文書と同じディレクトリに `.katanuki.md` を置くと、見出しと箇条書きの形や、長さの上限を変えられる。
+
+書き方と例は [型の書き方](katas/README.md) にある。
 
 ## 制約
 
@@ -126,7 +136,9 @@ npx github:kiki-ki/kikit path/to/CLAUDE.md
 
 ## 参考資料
 
-標準の型は、Claude Code の公式資料が勧める書き方をもとにしている。つなぎの言葉と 1 行の字数の上限は、katanuki 独自の決まり。
+標準の型は、Claude Code の公式資料が勧める書き方をもとにしている。
+
+つなぎの言葉と 1 行の字数の上限は、katanuki 独自の決まり。
 
 - [How Claude remembers your project](https://code.claude.com/docs/en/memory): 具体的に書き、見出しでまとめ、短く保つ
 - [Writing a CLAUDE.md that Claude actually follows](https://academy.claude.com/courses/claude-code-in-action/a-claude-md-that-follows): 守ったかを確かめられるように書き、禁止には代わりの行動を書く
