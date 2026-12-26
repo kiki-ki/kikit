@@ -7,7 +7,7 @@
     "check:text": "textlint \"**/*.md\""
   },
   "devDependencies": {
-    "@anthropic-ai/claude-code": "2.1.355",
+    "@anthropic-ai/claude-code": "2.1.356",
     "@textlint-ja/textlint-rule-preset-ai-writing": "1.7.2",
     "textlint": "16.2.0",
     "textlint-filter-rule-allowlist": "4.0.0",
