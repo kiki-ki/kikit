@@ -1,0 +1,2 @@
+class NoteError(Exception):
+    pass
