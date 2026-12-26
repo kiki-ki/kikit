@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
-const script = "plugins/rule-docs/skills/write-rules/scripts/lint.mjs";
+const script = "plugins/katanuki/skills/write-rules/scripts/lint.mjs";
 
 const lint = (source) => {
   const dir = mkdtempSync(join(tmpdir(), "lint-rules-"));

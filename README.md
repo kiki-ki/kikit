@@ -7,13 +7,13 @@ kiki-ki's working kit.
 ```sh
 /plugin marketplace add kiki-ki/kikit
 /plugin install kikit@kikit
-/plugin install rule-docs@kikit
+/plugin install katanuki@kikit
 ```
 
 ## Plugins
 
 - [kikit](plugins/kikit): Working principles and task skills for coding agents
-- [rule-docs](plugins/rule-docs): A format and linter for rule documents such as CLAUDE.md and AGENTS.md, written in Japanese
+- [katanuki](plugins/katanuki): Write agent rules in Japanese as because, if and only if, and lint them
 
 ## Development
 

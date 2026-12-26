@@ -1,7 +1,7 @@
 {
-  "name": "rule-docs",
+  "name": "katanuki",
   "version": "0.1.0",
-  "description": "A format and linter for rule documents such as CLAUDE.md and AGENTS.md, written in Japanese",
+  "description": "Write agent rules in Japanese as because, if and only if, and lint them",
   "author": {
     "name": "kiki-ki"
   },
