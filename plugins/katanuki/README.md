@@ -77,11 +77,13 @@ CLAUDE.md 全体を型にそろえて
 
 ### linter の単独実行
 
-[kikit](https://github.com/kiki-ki/kikit) を clone して実行する。CI でも使える。
+plugin を入れなくても、`npx` で実行できる。
 
 ```sh
-node plugins/katanuki/scripts/lint.mjs path/to/CLAUDE.md
+npx github:kiki-ki/kikit path/to/CLAUDE.md
 ```
+
+版を固定するときは、`github:kiki-ki/kikit#<コミット>` と書く。
 
 変換前の例には、次の指摘が出る。指摘があれば、終了コードは 1 になる。
 

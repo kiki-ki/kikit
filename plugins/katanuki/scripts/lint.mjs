@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -125,7 +126,7 @@ const args = process.argv.slice(2);
 const showKata = args[0] === "--show-kata";
 const paths = showKata ? args.slice(1) : args;
 if (paths.length === 0) {
-  console.error("usage: node lint.mjs [--show-kata] FILE...");
+  console.error("usage: katanuki [--show-kata] FILE...");
   process.exit(2);
 }
 

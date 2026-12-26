@@ -1,5 +1,10 @@
 {
+  "name": "kikit",
+  "version": "0.0.0",
   "private": true,
+  "bin": {
+    "katanuki": "plugins/katanuki/scripts/lint.mjs"
+  },
   "scripts": {
     "check": "pnpm run check:plugin && pnpm run check:version && pnpm run check:text && pnpm run test",
     "check:plugin": "claude plugin validate --strict . && claude plugin validate --strict plugins/kikit && claude plugin validate --strict plugins/katanuki && node scripts/check-skill-names.mjs",

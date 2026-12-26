@@ -30,7 +30,7 @@ HOW: したかどうかを後から確かめられる行動
 使われる型は、次のコマンドで確かめる。
 
 ```sh
-node plugins/katanuki/scripts/lint.mjs --show-kata path/to/CLAUDE.md
+npx github:kiki-ki/kikit --show-kata path/to/CLAUDE.md
 ```
 
 ## 差し込み口
