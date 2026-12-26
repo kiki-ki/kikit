@@ -1,47 +1,139 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const MAX_LENGTH = 60;
+const KATA_NAME = ".katanuki.md";
+const DEFAULT_KATA = fileURLToPath(new URL("../default.katanuki.md", import.meta.url));
+const FRONTMATTER = /^---\n([\s\S]*?)\n---\n/;
+const PLACEHOLDER = /\{[^{}]+\}/g;
 
 const blank = (text) => text.replace(/[^\n]/g, "");
+const quote = (texts) => texts.map((text) => `「${text}」`).join("か");
 
-const lint = (source) => {
-  const lines = source
-    .replace(/^---\n[\s\S]*?\n---\n/, blank)
+const readLines = (source) =>
+  source
+    .replace(FRONTMATTER, blank)
     .replace(/^(`{3,}|~{3,}).*\n[\s\S]*?^\1.*$/gm, blank)
     .replace(/<!--[\s\S]*?-->/g, blank)
+    .trimEnd()
     .split("\n")
     .map((line) => line.trimEnd());
-  const problems = [];
 
-  lines.forEach((line, index) => {
-    const report = (message) => problems.push({ line: index + 1, message });
-
-    const length = [...line.replace(/`[^`]*`/g, "")].length;
-    if (length > MAX_LENGTH) {
-      report(`${length} 字ある。${MAX_LENGTH} 字以内にする`);
-    }
-    if (/^##+ /.test(line)) {
-      const next = lines.slice(index + 1).find((candidate) => candidate !== "");
-      if (!next?.endsWith("ため。")) {
-        report("見出しの直後に「〜ため。」で終わる理由がない");
-      }
-    }
-    if (/^\s*[-*+] /.test(line) && !/場合(は|に限り)、/.test(line)) {
-      report("箇条書きに「場合は、」か「場合に限り、」がない");
-    }
-  });
-  return problems;
+const kindOf = (line) => {
+  if (/^#+ /.test(line)) return "heading";
+  if (/^\s*[-*+] /.test(line)) return "bullet";
+  if (/^\s*\d+\. /.test(line)) return "numbered";
+  return "paragraph";
 };
 
-const paths = process.argv.slice(2);
+const readSections = (lines) => {
+  const sections = [];
+  let block;
+  lines.forEach((line, index) => {
+    const kind = kindOf(line);
+    if (line === "") {
+      block = undefined;
+    } else if (kind === "heading") {
+      sections.push({ heading: line, line: index + 1, blocks: [] });
+      block = undefined;
+    } else if (kind === "paragraph" && block !== undefined) {
+      block.text += line.trim();
+    } else {
+      block = { kind, line: index + 1, text: line.trim().replace(/^[*+] /, "- ") };
+      sections.at(-1)?.blocks.push(block);
+    }
+  });
+  return sections.filter(({ heading }) => !heading.startsWith("# "));
+};
+
+const matches = (pattern, text) => {
+  const literals = pattern.split(PLACEHOLDER).map((literal) => literal.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  return new RegExp(`^${literals.join(".+")}$`).test(text);
+};
+
+const literalLength = (pattern) => pattern.replace(PLACEHOLDER, "").length;
+
+const readKata = (path) => {
+  const source = readFileSync(path, "utf8");
+  const limits = { maxLength: Infinity, maxLines: Infinity };
+  for (const line of source.match(FRONTMATTER)?.[1].split("\n") ?? []) {
+    const [, key, value] = line.match(/^(\w+): (\d+)$/) ?? [];
+    if (!(key in limits)) throw new Error(`${path}: 読めない設定: ${line}`);
+    limits[key] = Number(value);
+  }
+  const textsOf = (blocks, kind) => blocks.filter((block) => block.kind === kind).map(({ text }) => text);
+  const sections = readSections(readLines(source))
+    .map(({ heading, blocks }) => ({
+      heading,
+      paragraphs: textsOf(blocks, "paragraph"),
+      bullets: textsOf(blocks, "bullet"),
+    }))
+    .sort((a, b) => literalLength(b.heading) - literalLength(a.heading));
+  if (sections.length === 0) throw new Error(`${path}: 型に見出しがない`);
+  return { ...limits, sections };
+};
+
+const findKata = (path) => {
+  for (let dir = dirname(resolve(path)); ; dir = dirname(dir)) {
+    if (existsSync(join(dir, KATA_NAME))) return join(dir, KATA_NAME);
+    if (dir === dirname(dir)) return DEFAULT_KATA;
+  }
+};
+
+const lint = (source, kata) => {
+  const lines = readLines(source);
+  const problems = [];
+  const report = (line, message) => problems.push({ line, message });
+
+  if (lines.length > kata.maxLines) {
+    report(lines.length, `${lines.length} 行ある。${kata.maxLines} 行以内にする`);
+  }
+  lines.forEach((line, index) => {
+    const length = [...line.replace(/`[^`]*`/g, "")].length;
+    if (length > kata.maxLength) report(index + 1, `${length} 字ある。${kata.maxLength} 字以内にする`);
+  });
+
+  for (const { heading, line, blocks } of readSections(lines)) {
+    const section = kata.sections.find((candidate) => matches(candidate.heading, heading));
+    if (section === undefined) {
+      report(line, `見出しが${quote(kata.sections.map((candidate) => candidate.heading))}に合わない`);
+      continue;
+    }
+    const fits = (patterns, block) => patterns.some((pattern) => matches(pattern, block.text));
+    const [first] = blocks;
+    if (section.paragraphs.length > 0 && !(first?.kind === "paragraph" && fits(section.paragraphs, first))) {
+      report(line, `見出しの直後に${quote(section.paragraphs)}がない`);
+    }
+    for (const block of blocks) {
+      if (block.kind === "bullet" && section.bullets.length > 0 && !fits(section.bullets, block)) {
+        report(block.line, `箇条書きが${quote(section.bullets)}に合わない`);
+      }
+    }
+  }
+  return problems.sort((a, b) => a.line - b.line);
+};
+
+const args = process.argv.slice(2);
+const showKata = args[0] === "--show-kata";
+const paths = showKata ? args.slice(1) : args;
 if (paths.length === 0) {
-  console.error("usage: node lint.mjs FILE...");
+  console.error("usage: node lint.mjs [--show-kata] FILE...");
   process.exit(2);
 }
 
-for (const path of paths) {
-  for (const { line, message } of lint(readFileSync(path, "utf8"))) {
-    console.error(`${path}:${line}: ${message}`);
-    process.exitCode = 1;
+try {
+  for (const path of paths) {
+    const kataPath = findKata(path);
+    if (showKata) {
+      console.log(`${kataPath}\n\n${readFileSync(kataPath, "utf8")}`);
+      continue;
+    }
+    for (const { line, message } of lint(readFileSync(path, "utf8"), readKata(kataPath))) {
+      console.error(`${path}:${line}: ${message}`);
+      process.exitCode = 1;
+    }
   }
+} catch (error) {
+  console.error(error.message);
+  process.exitCode = 2;
 }
