@@ -1,1 +1,0 @@
-tests/katanuki/broken-kata/.katanuki.md: 読めない設定: maxLenght: 60
