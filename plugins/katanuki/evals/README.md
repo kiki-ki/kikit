@@ -2,7 +2,7 @@
 
 同じルールを書き方だけ変えて Claude に渡し、同じ作業を頼む。できたファイルとコミットをスクリプトで調べ、ルールを守った割合を比べる。
 
-結果は [katanuki の README](../README.md) にある。
+結果は [katanuki の README](../README.md#効果) にある。
 
 ## 条件
 
@@ -17,8 +17,8 @@
 
 ## 題材
 
-- `suites/orders`: 標準の型の調整に使った Node.js のライブラリ
-- `suites/notes`: 調整には使わず、確認にだけ使った Python の CLI
+- `suites/orders`: Node.js のライブラリ。標準の型の調整に使った
+- `suites/notes`: Python の CLI。README の結果を測るのに使った
 
 ## 実行
 
