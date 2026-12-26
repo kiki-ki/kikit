@@ -9,7 +9,7 @@ description: "CLAUDE.md、AGENTS.md、.claude/rules のように、エージェ�
 
 ## 型
 
-型は Markdown のファイルで、文書のディレクトリから上に向かって最も近い `.katanuki.md` を使う。なければ [default.katanuki.md](default.katanuki.md) を使う。
+型は Markdown のファイルで、文書のディレクトリから上に向かって最も近い `.katanuki.md` を使う。なければ [katas/default.md](../../katas/default.md) を使う。
 
 - `{ }` には何を書いてもよい。それ以外の文字は型のとおりに書く
 - 箇条書きが複数ある節では、行ごとにどれか 1 つに合わせる
@@ -32,11 +32,11 @@ description: "CLAUDE.md、AGENTS.md、.claude/rules のように、エージェ�
 
 ## 手順
 
-1. `node "${CLAUDE_SKILL_DIR}/scripts/lint.mjs" --show-kata <ファイル>` を実行し、使う型を読む
+1. `node "${CLAUDE_PLUGIN_ROOT}/scripts/lint.mjs" --show-kata <ファイル>` を実行し、使う型を読む
 2. 文書全体を読み、足したい内容と重なる行を探す。あれば、行を増やさずにその行を直す
 3. 同じ理由で説明できる見出しに書く。なければ、見出しと理由を新しく書く
 4. 下の「読み返す」で見直す
-5. `node "${CLAUDE_SKILL_DIR}/scripts/lint.mjs" <ファイル>` を実行し、書いた行への指摘がなくなるまで直す
+5. `node "${CLAUDE_PLUGIN_ROOT}/scripts/lint.mjs" <ファイル>` を実行し、書いた行への指摘がなくなるまで直す
 
 前からある行への指摘は、頼まれた範囲でなければ直さずに報告する。文書の書き方のほうを残したいときは、文書の隣に `.katanuki.md` を置いて型を変える案を示し、ユーザーに選んでもらう。
 

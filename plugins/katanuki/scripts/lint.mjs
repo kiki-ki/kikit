@@ -3,7 +3,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const KATA_NAME = ".katanuki.md";
-const DEFAULT_KATA = fileURLToPath(new URL("../default.katanuki.md", import.meta.url));
+const DEFAULT_KATA = fileURLToPath(new URL("../katas/default.md", import.meta.url));
 const FRONTMATTER = /^---\n([\s\S]*?)\n---\n/;
 const PLACEHOLDER = /\{[^{}]+\}/g;
 

@@ -15,7 +15,7 @@
 
 ## 型を変える
 
-型は、文書のひな形と同じ形の Markdown で書く。標準の型は [default.katanuki.md](skills/write-rules/default.katanuki.md)。変えたいときは、文書と同じか、それより上のディレクトリに `.katanuki.md` を置く。最も近いものだけが使われ、標準の型とは混ざらない。
+型は、文書のひな形と同じ形の Markdown で書く。標準の型は [katas/default.md](katas/default.md)。変えたいときは、文書と同じか、それより上のディレクトリに `.katanuki.md` を置く。最も近いものだけが使われ、標準の型とは混ざらない。
 
 たとえば次の型は、理由の語尾を自由にし、条件を見出しに書く節も認める。
 
@@ -46,5 +46,5 @@ maxLength: 80
 Node.js があれば、ほかに何も入れずに動く。指摘があれば終了コード 1 を返す。
 
 ```sh
-node plugins/katanuki/skills/write-rules/scripts/lint.mjs CLAUDE.md
+node plugins/katanuki/scripts/lint.mjs CLAUDE.md
 ```

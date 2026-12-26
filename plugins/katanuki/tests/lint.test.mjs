@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
 
 const plugin = new URL("..", import.meta.url);
-const command = [process.execPath, "skills/write-rules/scripts/lint.mjs"];
+const command = [process.execPath, "scripts/lint.mjs"];
 const run = (...args) => spawnSync(command[0], [...command.slice(1), ...args], { cwd: plugin, encoding: "utf8" });
 
 const fixtures = "tests/fixtures";
@@ -21,13 +21,13 @@ for (const name of readdirSync(new URL(fixtures, plugin))) {
 }
 
 test("accepts the default kata itself", () => {
-  const { status, stderr } = run("skills/write-rules/default.katanuki.md");
+  const { status, stderr } = run("katas/default.md");
   assert.deepEqual({ status, stderr }, { status: 0, stderr: "" });
 });
 
 test("shows the kata nearest to the document", () => {
   assert.match(run("--show-kata", `${fixtures}/custom/RULES.md`).stdout, /custom\/\.katanuki\.md\n/);
-  assert.match(run("--show-kata", `${fixtures}/default/RULES.md`).stdout, /default\.katanuki\.md\n/);
+  assert.match(run("--show-kata", `${fixtures}/default/RULES.md`).stdout, /katas\/default\.md\n/);
 });
 
 test("exits with 2 when no file is given", () => {
