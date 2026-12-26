@@ -83,7 +83,7 @@ npx github:kiki-ki/kikit path/to/CLAUDE.md
 
 ## 型の変更
 
-文書と同じディレクトリに `.katanuki.md` を置くと、形と長さの上限を変えられる。書き方と例は [型の書き方](katas/README.md) にある。
+文書と同じディレクトリに `.katanuki.md` を置くと、標準の型を上書きできる。書き方は [型の書き方](katas/README.md) にある。
 
 ## 制約
 
