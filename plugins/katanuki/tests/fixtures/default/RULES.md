@@ -13,14 +13,14 @@ paths:
 
 ## コマンド
 
-- テスト: `pnpm vitest run`
+- コードを変えた場合は、`pnpm vitest run` を実行する
 
 ## 着手する前に確かめる
 
 前提の取り違えは、気づくのが遅いほど、やり直す作業が増えるため。
 
 - データを消す場合は、先に計画を示す
-- 急ぐ場合に限り、計画を省く
+- 急ぐ場合を除き、計画を示す
 - 長いコマンドの場合は、`pnpm vitest run --reporter=verbose --coverage path/to/some/file.test.ts` を使う
 
 ```md

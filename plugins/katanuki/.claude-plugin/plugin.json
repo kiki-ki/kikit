@@ -1,7 +1,7 @@
 {
   "name": "katanuki",
   "version": "0.1.0",
-  "description": "Write agent rules in Japanese as because, if and only if, and lint them",
+  "description": "Write agent rules in Japanese to a fixed pattern, and lint them",
   "author": {
     "name": "kiki-ki"
   },

@@ -13,7 +13,7 @@ kiki-ki's working kit.
 ## Plugins
 
 - [kikit](plugins/kikit): Working principles and task skills for coding agents
-- [katanuki](plugins/katanuki): Write agent rules in Japanese as because, if and only if, and lint them
+- [katanuki](plugins/katanuki): Write agent rules in Japanese to a fixed pattern, and lint them
 
 ## Development
 

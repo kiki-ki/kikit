@@ -1,21 +1,22 @@
 # 型の書き方
 
-型は、文書のひな形と同じ形の Markdown。標準の型は [default.md](default.md) にある。
+型は、文書のひな形と同じ形の Markdown。標準の型は [default.md](default.md) にある。次の例は、「コマンド」の節だけを別の形にし、ほかの節では理由を必須にする。
 
 ```md
 ---
 maxLength: 80
+TASK: コマンドですること
 WHEN: 当てはまるかを迷わず決められる場面
 HOW: したかどうかを後から確かめられる行動
 ---
 
-## {{WHEN}}場合
+## コマンド
 
-- {{HOW}}
+- {{TASK}}: `{{COMMAND}}`
 
-## {{WHAT}}
+## {{TOPIC}}
 
-{{WHY}}
+{{WHY}}ため。
 
 - {{WHEN}}場合は、{{HOW}}
 ```
@@ -40,6 +41,8 @@ npx github:kiki-ki/kikit --show-kata path/to/CLAUDE.md
 - 名前: 自由に付けられる。linter は区別しない
 - 説明: 型の先頭の frontmatter に `WHEN: 説明` の形で書く。Claude はこれに従って書く。省けるが、型にない名前の説明はエラーになる
 - 差し込み口以外の文字: 同じでなければならない
+
+型全体に関わる書き方の指示は、HTML コメントで書く。Claude はこれに従い、linter は読み飛ばす。
 
 ## 照合の範囲
 
