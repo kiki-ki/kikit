@@ -9,6 +9,11 @@
       "name": "kikit",
       "source": "./plugins/kikit",
       "description": "Working principles and task skills for coding agents"
+    },
+    {
+      "name": "rule-docs",
+      "source": "./plugins/rule-docs",
+      "description": "A format and linter for rule documents such as CLAUDE.md and AGENTS.md, written in Japanese"
     }
   ]
 }

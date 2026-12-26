@@ -1,0 +1,10 @@
+{
+  "name": "rule-docs",
+  "version": "0.1.0",
+  "description": "A format and linter for rule documents such as CLAUDE.md and AGENTS.md, written in Japanese",
+  "author": {
+    "name": "kiki-ki"
+  },
+  "repository": "https://github.com/kiki-ki/kikit",
+  "license": "MIT"
+}

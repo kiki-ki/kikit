@@ -1,10 +1,11 @@
 {
   "private": true,
   "scripts": {
-    "check": "pnpm run check:plugin && pnpm run check:version && pnpm run check:text",
-    "check:plugin": "claude plugin validate --strict . && claude plugin validate --strict plugins/kikit && node scripts/check-skill-names.mjs",
+    "check": "pnpm run check:plugin && pnpm run check:version && pnpm run check:text && pnpm run test",
+    "check:plugin": "claude plugin validate --strict . && claude plugin validate --strict plugins/kikit && claude plugin validate --strict plugins/rule-docs && node scripts/check-skill-names.mjs",
     "check:version": "node scripts/check-version-bump.mjs origin/main",
-    "check:text": "textlint \"**/*.md\""
+    "check:text": "textlint \"**/*.md\"",
+    "test": "node --test \"tests/*.test.mjs\""
   },
   "devDependencies": {
     "@anthropic-ai/claude-code": "2.1.356",
