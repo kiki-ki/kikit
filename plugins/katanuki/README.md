@@ -126,11 +126,10 @@ npx github:kiki-ki/kikit path/to/CLAUDE.md
 
 ## 参考資料
 
-標準の型とスキルは、Claude Code の公式資料が勧める書き方をもとにしている。つなぎの言葉と 1 行の字数の上限は、katanuki 独自の決まり。
+標準の型は、Claude Code の公式資料が勧める書き方をもとにしている。つなぎの言葉と 1 行の字数の上限は、katanuki 独自の決まり。
 
 - [How Claude remembers your project](https://code.claude.com/docs/en/memory): 具体的に書き、見出しでまとめ、短く保つ
-- [Writing a CLAUDE.md that Claude actually follows](https://academy.claude.com/courses/claude-code-in-action/a-claude-md-that-follows): 禁止には代わりの行動を書き、強調を重ねない
-- [Steering Claude Code](https://claude.com/resources/articles/steering-claude-code-skills-hooks-rules-subagents-and-more): 必ず守らせることは hook に、手順はスキルに置く
+- [Writing a CLAUDE.md that Claude actually follows](https://academy.claude.com/courses/claude-code-in-action/a-claude-md-that-follows): 守ったかを確かめられるように書き、禁止には代わりの行動を書く
 
 ## ライセンス
 
