@@ -7,15 +7,18 @@ const KATA_NAME = ".katanuki.md";
 const DEFAULT_KATA = fileURLToPath(new URL("../katas/default.md", import.meta.url));
 const FRONTMATTER = /^---\n([\s\S]*?)\n---\n/;
 const PLACEHOLDER = /\{\{[A-Z]+\}\}/g;
+const CODE_BLOCK = /^[ \t]*(`{3,}|~{3,})[^`\n]*\n[\s\S]*?(?:^[ \t]*\1[`~]*[ \t]*$|(?![\s\S]))/gm;
+const CODE_OR_COMMENT = /`[^`\n]*`|<!--[\s\S]*?-->/g;
 
+const readText = (path) => readFileSync(path, "utf8").replace(/^\uFEFF/, "").replaceAll("\r\n", "\n");
 const blank = (text) => text.replace(/[^\n]/g, "");
 const quote = (texts) => texts.map((text) => `「${text}」`).join("か");
 
 const readLines = (source) =>
   source
     .replace(FRONTMATTER, blank)
-    .replace(/^(`{3,}|~{3,}).*\n[\s\S]*?^\1.*$/gm, blank)
-    .replace(/<!--[\s\S]*?-->/g, blank)
+    .replace(CODE_BLOCK, blank)
+    .replace(CODE_OR_COMMENT, (text) => (text.startsWith("`") ? text : blank(text)))
     .trimEnd()
     .split("\n")
     .map((line) => line.trimEnd());
@@ -52,10 +55,12 @@ const matches = (pattern, text) => {
   return new RegExp(`^${literals.join(".+")}$`).test(text);
 };
 
+const visibleLength = (line) => [...line.replace(/`[^`]*`/g, "").replace(/\]\([^)]*\)/g, "]")].length;
+
 const literalLength = (pattern) => pattern.replace(PLACEHOLDER, "").length;
 
 const readKata = (path) => {
-  const source = readFileSync(path, "utf8");
+  const source = readText(path);
   const limits = { maxLength: Infinity, maxLines: Infinity };
   for (const line of source.match(FRONTMATTER)?.[1].split("\n") ?? []) {
     const [, name] = line.match(/^([A-Z]+): \S/) ?? [];
@@ -64,7 +69,7 @@ const readKata = (path) => {
       continue;
     }
     const [, key, value] = line.match(/^(\w+): (\d+)$/) ?? [];
-    if (!(key in limits)) throw new Error(`${path}: 読めない設定: ${line}`);
+    if (!Object.hasOwn(limits, key)) throw new Error(`${path}: 読めない設定: ${line}`);
     limits[key] = Number(value);
   }
   const textsOf = (blocks, kind) => blocks.filter((block) => block.kind === kind).map(({ text }) => text);
@@ -99,7 +104,7 @@ const lint = (source, kata) => {
     report(lines.length, `${lines.length} 行ある。${kata.maxLines} 行以内にする`);
   }
   lines.forEach((line, index) => {
-    const length = [...line.replace(/`[^`]*`/g, "")].length;
+    const length = visibleLength(line);
     if (length > kata.maxLength) report(index + 1, `${length} 字ある。${kata.maxLength} 字以内にする`);
   });
 
@@ -141,10 +146,10 @@ try {
   for (const path of paths) {
     const kataPath = findKata(path);
     if (showKata) {
-      console.log(`${kataPath}\n\n${readFileSync(kataPath, "utf8")}`);
+      console.log(`${kataPath}\n\n${readText(kataPath)}`);
       continue;
     }
-    for (const { line, message } of lint(readFileSync(path, "utf8"), readKata(kataPath))) {
+    for (const { line, message } of lint(readText(path), readKata(kataPath))) {
       console.error(`${path}:${line}: ${message}`);
       process.exitCode = 1;
     }
