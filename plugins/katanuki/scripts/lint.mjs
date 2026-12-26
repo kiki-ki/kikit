@@ -28,6 +28,7 @@ const kindOf = (line) => {
   if (/^#+ /.test(line)) return "heading";
   if (/^\s*[-*+] /.test(line)) return "bullet";
   if (/^\s*\d+\. /.test(line)) return "numbered";
+  if (/^\s*\|/.test(line)) return "table";
   return "paragraph";
 };
 
@@ -36,13 +37,14 @@ const readSections = (lines) => {
   let block;
   lines.forEach((line, index) => {
     const kind = kindOf(line);
-    if (line === "") {
+    if (line === "" || kind === "table") {
       block = undefined;
     } else if (kind === "heading") {
       sections.push({ heading: line, line: index + 1, blocks: [] });
       block = undefined;
     } else if (kind === "paragraph" && block !== undefined) {
       block.text += line.trim();
+      block.joined = true;
     } else {
       block = { kind, line: index + 1, text: line.trim().replace(/^[*+] /, "- ") };
       sections.at(-1).blocks.push(block);
@@ -62,7 +64,8 @@ const matches = (pattern, text) => {
   return new RegExp(`^${parts.join("")}$`).test(text);
 };
 
-const visibleLength = (line) => [...line.replace(/`[^`]*`/g, "").replace(/\]\([^)]*\)/g, "]")].length;
+const visibleLength = (text) =>
+  [...text.replace(/^(#+|-|\d+\.) /, "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replaceAll("`", "")].length;
 
 const literalLength = (pattern) => pattern.replace(OPTIONAL, "").replace(PLACEHOLDER, "").length;
 
@@ -110,12 +113,13 @@ const lint = (source, kata) => {
   if (lines.length > kata.maxLines) {
     report(lines.length, `${lines.length} 行ある。${kata.maxLines} 行以内にする`);
   }
-  lines.forEach((line, index) => {
-    const length = visibleLength(line);
-    if (length > kata.maxLength) report(index + 1, `${length} 字ある。${kata.maxLength} 字以内にする`);
-  });
 
   for (const { heading, line, blocks } of readSections(lines)) {
+    for (const block of [{ text: heading, line }, ...blocks]) {
+      const length = visibleLength(block.text);
+      const hint = block.joined ? "。改行 1 つでは次の行とつながって表示されるので、空行で分ける" : "";
+      if (length > kata.maxLength) report(block.line, `${length} 字ある。${kata.maxLength} 字以内にする${hint}`);
+    }
     if (heading.startsWith("# ")) {
       for (const block of blocks) {
         if (block.kind === "bullet") report(block.line, "箇条書きが `##` の見出しの下にない");

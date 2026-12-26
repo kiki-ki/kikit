@@ -21,7 +21,7 @@ paths:
 
 - データを消す場合は、先に計画を示す
 - 急ぐ場合を除き、計画を示す
-- 長いコマンドの場合は、`pnpm vitest run --reporter=verbose --coverage path/to/some/file.test.ts` を使う
+- 長いコマンドの場合は、`pnpm vitest run --reporter=verbose` を使う
 
 ```md
 ## 例
