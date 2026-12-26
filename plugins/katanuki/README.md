@@ -93,23 +93,31 @@ CLAUDE.md に、公開 API を変えるときは先に相談するルールを�
 CLAUDE.md 全体を型にそろえて
 ```
 
-### linter の単独実行
+### 文書の検査
 
-plugin を入れなくても、`npx` で実行できる。
-
-```sh
-npx github:kiki-ki/kikit path/to/CLAUDE.md
+```text
+CLAUDE.md を検査だけして
 ```
 
-版を固定するときは、`github:kiki-ki/kikit#<コミット>` と書く。
+文書は変わらない。Claude が linter の指摘に加え、重複や曖昧な条件も伝える。
 
-変換前の例には、次の指摘が出る。指摘があれば、終了コードは 1 になる。
+変換前の例に対する linter の指摘は、次のとおり。
 
 ```text
 CLAUDE.md:6: 箇条書きが `##` の見出しの下にない
 CLAUDE.md:7: 箇条書きが `##` の見出しの下にない
 CLAUDE.md:8: 箇条書きが `##` の見出しの下にない
 ```
+
+### plugin なしでの検査
+
+linter だけなら、`npx` で動く。指摘があれば、終了コードは 1 になる。
+
+```sh
+npx github:kiki-ki/kikit path/to/CLAUDE.md
+```
+
+版を固定するときは、`github:kiki-ki/kikit#<コミット>` と書く。
 
 ## 型の変更
 
