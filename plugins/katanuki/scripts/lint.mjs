@@ -28,7 +28,7 @@ const kindOf = (line) => {
 };
 
 const readSections = (lines) => {
-  const sections = [];
+  const sections = [{ heading: "# ", blocks: [] }];
   let block;
   lines.forEach((line, index) => {
     const kind = kindOf(line);
@@ -41,10 +41,10 @@ const readSections = (lines) => {
       block.text += line.trim();
     } else {
       block = { kind, line: index + 1, text: line.trim().replace(/^[*+] /, "- ") };
-      sections.at(-1)?.blocks.push(block);
+      sections.at(-1).blocks.push(block);
     }
   });
-  return sections.filter(({ heading }) => !heading.startsWith("# "));
+  return sections;
 };
 
 const matches = (pattern, text) => {
@@ -77,6 +77,7 @@ const readKata = (path) => {
       paragraphs: textsOf(blocks, "paragraph"),
       bullets: textsOf(blocks, "bullet"),
     }))
+    .filter(({ heading }) => !heading.startsWith("# "))
     .sort((a, b) => literalLength(b.heading) - literalLength(a.heading));
   if (sections.length === 0) throw new Error(`${path}: 型に見出しがない`);
   return { ...limits, sections };
@@ -103,6 +104,12 @@ const lint = (source, kata) => {
   });
 
   for (const { heading, line, blocks } of readSections(lines)) {
+    if (heading.startsWith("# ")) {
+      for (const block of blocks) {
+        if (block.kind === "bullet") report(block.line, "箇条書きが `##` の見出しの下にない");
+      }
+      continue;
+    }
     const section = kata.sections.find((candidate) => matches(candidate.heading, heading));
     if (section === undefined) {
       report(line, `見出しが${quote(kata.sections.map((candidate) => candidate.heading))}に合わない`);
