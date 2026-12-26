@@ -8,7 +8,6 @@ const command = [process.execPath, "scripts/lint.mjs"];
 const run = (...args) => spawnSync(command[0], [...command.slice(1), ...args], { cwd: plugin, encoding: "utf8" });
 
 const fixtures = "tests/fixtures";
-const statuses = { "broken-setting": 2, "broken-placeholder": 2 };
 
 for (const name of readdirSync(new URL(fixtures, plugin))) {
   test(name, () => {
@@ -16,7 +15,7 @@ for (const name of readdirSync(new URL(fixtures, plugin))) {
     const { status, stderr } = run(`${dir}/RULES.md`);
     const output = stderr.replaceAll(`${dir}/RULES.md:`, "").replace(/^\/.*\/(?=\.katanuki\.md)/gm, "");
     assert.equal(output, readFileSync(new URL(`${dir}/expected.txt`, plugin), "utf8"));
-    assert.equal(status, statuses[name] ?? 1);
+    assert.equal(status, name.startsWith("broken-") ? 2 : 1);
   });
 }
 

@@ -5,6 +5,8 @@
 ```md
 ---
 maxLength: 80
+WHEN: 当てはまるかを迷わず決められる場面
+HOW: したかどうかを後から確かめられる行動
 ---
 
 ## {{WHEN}}場合
@@ -35,7 +37,8 @@ node plugins/katanuki/scripts/lint.mjs --show-kata path/to/CLAUDE.md
 
 - 形: `{{WHEN}}` のように、大文字の英字を `{{ }}` で囲む
 - 中身: 何が入ってもよい
-- 名前: 読む人のためのもの。linter は区別しない
+- 名前: 自由に付けられる。linter は区別しない
+- 説明: 型の先頭の frontmatter に `WHEN: 説明` の形で書く。Claude はこれに従って書く。省けるが、型にない名前の説明はエラーになる
 - 差し込み口以外の文字: 同じでなければならない
 
 ## 照合の範囲

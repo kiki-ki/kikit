@@ -57,6 +57,11 @@ const readKata = (path) => {
   const source = readFileSync(path, "utf8");
   const limits = { maxLength: Infinity, maxLines: Infinity };
   for (const line of source.match(FRONTMATTER)?.[1].split("\n") ?? []) {
+    const [, name] = line.match(/^([A-Z]+): \S/) ?? [];
+    if (name !== undefined) {
+      if (!source.includes(`{{${name}}}`)) throw new Error(`${path}: 型にない名前の説明: ${line}`);
+      continue;
+    }
     const [, key, value] = line.match(/^(\w+): (\d+)$/) ?? [];
     if (!(key in limits)) throw new Error(`${path}: 読めない設定: ${line}`);
     limits[key] = Number(value);
