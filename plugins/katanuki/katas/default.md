@@ -5,15 +5,15 @@ maxLines: 200
 
 ## コマンド
 
-- {Fact}
+- {{FACT}}
 
 ## 注意点
 
-- {Fact}
+- {{FACT}}
 
-## {What}
+## {{WHAT}}
 
-{Why}ため。
+{{WHY}}ため。
 
-- {When}場合は、{How}
-- {When}場合に限り、{How}
+- {{WHEN}}場合は、{{HOW}}
+- {{WHEN}}場合に限り、{{HOW}}

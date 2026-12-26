@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 const KATA_NAME = ".katanuki.md";
 const DEFAULT_KATA = fileURLToPath(new URL("../katas/default.md", import.meta.url));
 const FRONTMATTER = /^---\n([\s\S]*?)\n---\n/;
-const PLACEHOLDER = /\{[^{}]+\}/g;
+const PLACEHOLDER = /\{\{[A-Z]+\}\}/g;
 
 const blank = (text) => text.replace(/[^\n]/g, "");
 const quote = (texts) => texts.map((text) => `「${text}」`).join("か");
@@ -62,7 +62,10 @@ const readKata = (path) => {
     limits[key] = Number(value);
   }
   const textsOf = (blocks, kind) => blocks.filter((block) => block.kind === kind).map(({ text }) => text);
-  const sections = readSections(readLines(source))
+  const lines = readLines(source);
+  const broken = lines.find((line) => /\{\{|\}\}/.test(line.replace(PLACEHOLDER, "")));
+  if (broken !== undefined) throw new Error(`${path}: {{WHEN}} の形になっていない: ${broken}`);
+  const sections = readSections(lines)
     .map(({ heading, blocks }) => ({
       heading,
       paragraphs: textsOf(blocks, "paragraph"),
