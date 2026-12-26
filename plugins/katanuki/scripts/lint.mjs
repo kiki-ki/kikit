@@ -7,6 +7,7 @@ const KATA_NAME = ".katanuki.md";
 const DEFAULT_KATA = fileURLToPath(new URL("../katas/default.md", import.meta.url));
 const FRONTMATTER = /^---\n([\s\S]*?)\n---\n/;
 const PLACEHOLDER = /\{\{[A-Z]+\}\}/g;
+const OPTIONAL = /\[([^[\]]*\{\{[A-Z]+\}\}[^[\]]*)\](?!\()/g;
 const CODE_BLOCK = /^[ \t]*(`{3,}|~{3,})[^`\n]*\n[\s\S]*?(?:^[ \t]*\1[`~]*[ \t]*$|(?![\s\S]))/gm;
 const CODE_OR_COMMENT = /`[^`\n]*`|<!--[\s\S]*?-->/g;
 
@@ -50,14 +51,20 @@ const readSections = (lines) => {
   return sections;
 };
 
+const toRegExp = (pattern) =>
+  pattern
+    .split(PLACEHOLDER)
+    .map((literal) => literal.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+    .join(".+");
+
 const matches = (pattern, text) => {
-  const literals = pattern.split(PLACEHOLDER).map((literal) => literal.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-  return new RegExp(`^${literals.join(".+")}$`).test(text);
+  const parts = pattern.split(OPTIONAL).map((part, index) => (index % 2 === 0 ? toRegExp(part) : `(?:${toRegExp(part)})?`));
+  return new RegExp(`^${parts.join("")}$`).test(text);
 };
 
 const visibleLength = (line) => [...line.replace(/`[^`]*`/g, "").replace(/\]\([^)]*\)/g, "]")].length;
 
-const literalLength = (pattern) => pattern.replace(PLACEHOLDER, "").length;
+const literalLength = (pattern) => pattern.replace(OPTIONAL, "").replace(PLACEHOLDER, "").length;
 
 const readKata = (path) => {
   const source = readText(path);

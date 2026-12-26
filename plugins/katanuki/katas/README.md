@@ -42,6 +42,8 @@ npx github:kiki-ki/kikit --show-kata path/to/CLAUDE.md
 - 説明: 型の先頭の frontmatter に `WHEN: 説明` の形で書く。Claude はこれに従って書く。省けるが、型にない名前の説明はエラーになる
 - 差し込み口以外の文字: 同じでなければならない
 
+省ける部分は、`[。{{WHY}}ため]` のように、差し込み口ごと `[ ]` で囲む。
+
 ## 照合の範囲
 
 linter は、文書の `##` 以下を節ごとに照合する。
