@@ -1,0 +1,10 @@
+{
+  "name": "katanuki",
+  "version": "0.1.0",
+  "description": "Write agent rules in Japanese to a fixed pattern, and lint them",
+  "author": {
+    "name": "kiki-ki"
+  },
+  "repository": "https://github.com/kiki-ki/kikit",
+  "license": "MIT"
+}

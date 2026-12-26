@@ -1,0 +1,2 @@
+7: 箇条書きが「- [{{TASK}}: ]`{{COMMAND}}`」か「- [ ] {{TODO}}」か「- [{{NAME}}](https://example.com)」に合わない
+8: 箇条書きが「- [{{TASK}}: ]`{{COMMAND}}`」か「- [ ] {{TODO}}」か「- [{{NAME}}](https://example.com)」に合わない

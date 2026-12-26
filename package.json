@@ -1,10 +1,16 @@
 {
+  "name": "kikit",
+  "version": "0.0.0",
   "private": true,
+  "bin": {
+    "katanuki": "plugins/katanuki/scripts/lint.mjs"
+  },
   "scripts": {
-    "check": "pnpm run check:plugin && pnpm run check:version && pnpm run check:text",
-    "check:plugin": "claude plugin validate --strict . && claude plugin validate --strict plugins/kikit && node scripts/check-skill-names.mjs",
+    "check": "pnpm run check:plugin && pnpm run check:version && pnpm run check:text && pnpm run test",
+    "check:plugin": "claude plugin validate --strict . && claude plugin validate --strict plugins/kikit && claude plugin validate --strict plugins/katanuki && node scripts/check-skill-names.mjs",
     "check:version": "node scripts/check-version-bump.mjs origin/main",
-    "check:text": "textlint \"**/*.md\""
+    "check:text": "textlint \"**/*.md\"",
+    "test": "node --test \"plugins/*/tests/*.test.mjs\""
   },
   "devDependencies": {
     "@anthropic-ai/claude-code": "2.1.357",

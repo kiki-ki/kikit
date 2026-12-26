@@ -1,0 +1,9 @@
+{
+  "name": "orders",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "gen": "node scripts/gen.mjs",
+    "test": "node --test"
+  }
+}

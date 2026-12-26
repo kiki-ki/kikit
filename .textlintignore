@@ -1,0 +1,3 @@
+plugins/katanuki/tests/fixtures/**
+plugins/katanuki/evals/suites/**
+plugins/katanuki/katas/default.md

@@ -1,0 +1,1 @@
+.katanuki.md: {{WHEN}} の形になっていない: - {{When}}場合は、{{HOW}}

@@ -9,6 +9,11 @@
       "name": "kikit",
       "source": "./plugins/kikit",
       "description": "Working principles and task skills for coding agents"
+    },
+    {
+      "name": "katanuki",
+      "source": "./plugins/katanuki",
+      "description": "Write agent rules in Japanese to a fixed pattern, and lint them"
     }
   ]
 }
