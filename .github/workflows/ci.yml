@@ -24,6 +24,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm run check
+      - if: github.event_name == 'pull_request'
+        uses: kiki-ki/katanuki@a6dd8c78f37d979c7bf44403c7c889ba412bc3af # v0.4.0
 
   links:
     runs-on: ubuntu-latest
