@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/kiki-ki/katanuki/main/katanuki.schema.json
+version: 1
+extends: standard
+
+style:
+  max-sentence-length: false # textlint が調べる
