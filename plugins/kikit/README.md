@@ -42,6 +42,7 @@
 | skill | すること |
 |---|---|
 | [tool-herdr](skills/tool-herdr/SKILL.md) | Herdr を操作する |
+| [tool-katanuki](skills/tool-katanuki/SKILL.md) | 日本語の言葉づかいを katanuki でそろえる |
 
 ## 出典
 
