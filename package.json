@@ -8,8 +8,8 @@
   },
   "devDependencies": {
     "@anthropic-ai/claude-code": "2.1.358",
-    "@textlint-ja/textlint-rule-preset-ai-writing": "1.7.3",
-    "textlint": "16.2.5",
+    "@textlint-ja/textlint-rule-preset-ai-writing": "1.7.4",
+    "textlint": "16.2.6",
     "textlint-filter-rule-allowlist": "4.0.0",
     "textlint-rule-ja-hiragana-hojodoushi": "1.1.0",
     "textlint-rule-ja-hiragana-keishikimeishi": "1.1.0",
